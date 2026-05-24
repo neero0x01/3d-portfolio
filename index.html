@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ahmad — Software Engineer & Security Researcher</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/framer-motion@11.0.5/dist/framer-motion.js"></script>
+
+<style>
+  html, body, #root { background: #0C0C0C; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Kanit', sans-serif; color: #D7E2EA; -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  .hero-heading {
+    background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  /* Subtle horizontal lines used in placeholders */
+  .stripes {
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgba(215, 226, 234, 0.04) 0,
+      rgba(215, 226, 234, 0.04) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+  }
+  .stripes-dark {
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgba(12, 12, 12, 0.06) 0,
+      rgba(12, 12, 12, 0.06) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+  }
+
+  /* Contact pill */
+  .contact-pill {
+    background: linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%);
+    box-shadow:
+      0px 4px 4px rgba(181, 1, 167, 0.25),
+      4px 4px 12px #7721B1 inset;
+    outline: 2px solid #ffffff;
+    outline-offset: -3px;
+  }
+  .contact-pill:hover { filter: brightness(1.08); }
+
+  /* Hide scrollbar in marquee row but allow overflow */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+
+  /* Animated gradient ring on portrait frame */
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+  .ring-spin { animation: spin-slow 18s linear infinite; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .float-y { animation: float 6s ease-in-out infinite; }
+
+  /* ============ Orb micro-interactions ============ */
+  .orb { position: relative; display: block; aspect-ratio: 1 / 1; }
+  .orb-svg { width: 100%; height: 100%; display: block; overflow: visible; transition: transform 0.5s cubic-bezier(.2,.7,.2,1); }
+  .orb-glow {
+    position: absolute; inset: -20%;
+    opacity: 0; transition: opacity 0.5s ease;
+    pointer-events: none; filter: blur(8px);
+    border-radius: 50%;
+  }
+  .orb:hover .orb-glow { opacity: 1; }
+  .orb:hover .orb-svg { transform: scale(1.06); }
+
+  /* Moon: gentle rotation + orbiting micro-sphere */
+  .orb-moon-rot { transition: transform 1.6s cubic-bezier(.2,.7,.2,1); }
+  .orb-moon:hover .orb-moon-rot { transform: rotate(28deg); }
+  .orb-moon-orbit { opacity: 0; transition: opacity 0.35s ease; }
+  .orb-moon:hover .orb-moon-orbit {
+    opacity: 1;
+    animation: orb-orbit 3.2s linear infinite;
+  }
+  @keyframes orb-orbit { to { transform: rotate(360deg); } }
+
+  /* Cube: faces explode outward + slight tilt */
+  .orb-cube-top, .orb-cube-right, .orb-cube-left {
+    transition: transform 0.5s cubic-bezier(.2,.7,.2,1);
+  }
+  .orb-cube:hover .orb-cube-top   { transform: translate(0, -8px); }
+  .orb-cube:hover .orb-cube-right { transform: translate(8px, 4px); }
+  .orb-cube:hover .orb-cube-left  { transform: translate(-8px, 4px); }
+  .orb-cube:hover .orb-svg { transform: scale(1.06) rotate(-3deg); }
+
+  /* Torus / halo: spin + reveal dashed inner ring */
+  .orb-torus-spin { transition: transform 0.6s ease; }
+  .orb-torus:hover .orb-torus-spin { animation: spin-slow 6s linear infinite; }
+  .orb-torus-dash { transition: opacity 0.5s ease; }
+  .orb-torus:hover .orb-torus-dash { opacity: 1; }
+
+  /* Spheres / bubble: pull apart + tiny scale */
+  .orb-sphere-a, .orb-sphere-b {
+    transition: transform 0.55s cubic-bezier(.2,.7,.2,1);
+  }
+  .orb-spheres:hover .orb-sphere-a { transform: translate(-10px, 8px) scale(1.04); }
+  .orb-spheres:hover .orb-sphere-b { transform: translate(10px, -8px) scale(1.04); }
+  .orb-spheres:hover .orb-svg { transform: scale(1.04); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="components.jsx"></script>
+<script type="text/babel" src="sections.jsx"></script>
+<script type="text/babel">
+  const { Hero, Marquee, About, Services, Projects, Footer } = window;
+
+  function App() {
+    return (
+      <main style={{ overflowX: 'clip' }} className="bg-[#0C0C0C] text-[#D7E2EA]">
+        <Hero />
+        <Marquee />
+        <About />
+        <Services />
+        <Projects />
+        <Footer />
+      </main>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
